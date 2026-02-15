@@ -1,0 +1,147 @@
+{
+	"openapi": "3.0.1",
+	"info": {
+		"title": "OpenAPI definition",
+		"version": "v0"
+	},
+	"servers": [
+		{
+			"url": "http://localhost:9090/soumyajitraj",
+			"description": "Generated server url"
+		}
+	],
+	"paths": {
+		"/book": {
+			"put": {
+				"tags": [
+					"book-rest-controller"
+				],
+				"operationId": "updateBook",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/Book"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"*/*": {
+								"schema": {
+									"type": "string"
+								}
+							}
+						}
+					}
+				}
+			},
+			"post": {
+				"tags": [
+					"book-rest-controller"
+				],
+				"operationId": "addBook",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/Book"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"*/*": {
+								"schema": {
+									"type": "string"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/books": {
+			"get": {
+				"tags": [
+					"book-rest-controller"
+				],
+				"operationId": "getAllBooks",
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"*/*": {
+								"schema": {
+									"type": "array",
+									"items": {
+										"$ref": "#/components/schemas/Book"
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/book/{bookId}": {
+			"delete": {
+				"tags": [
+					"book-rest-controller"
+				],
+				"operationId": "deleteBook",
+				"parameters": [
+					{
+						"name": "bookId",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "integer",
+							"format": "int32"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"*/*": {
+								"schema": {
+									"type": "string"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	"components": {
+		"schemas": {
+			"Book": {
+				"type": "object",
+				"properties": {
+					"bookId": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"bookName": {
+						"type": "string"
+					},
+					"bookPrice": {
+						"type": "number",
+						"format": "double"
+					}
+				}
+			}
+		}
+	}
+}
